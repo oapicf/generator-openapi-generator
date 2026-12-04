@@ -3,6 +3,8 @@ name: Publish API Documentation
   push:
     tags:
       - '*'
+permissions:
+  contents: read
 jobs:
   build:
     runs-on: ubuntu-26.04
