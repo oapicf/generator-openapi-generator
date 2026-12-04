@@ -7,15 +7,15 @@ jobs:
   build:
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           token: $\{{ secrets.{{github_token_prefix}}_GITHUB_TOKEN }}
-      - uses: iamsauravsharma/create-dotenv@v4.0.0
+      - uses: iamsauravsharma/create-dotenv@89d637291004897518689e16bce1f46dabbdafb1 # v4.0.0
         with:
           input-prefix: 'GITHUB_'
           output-prefix: 'GITHUB_'
           file-path: '/tmp/.env'
-      - uses: cliffano/command-docker-action@v2.1.0
+      - uses: cliffano/command-docker-action@194294ed087cfba252256c91601c85cb43c9db45 # v2.1.0
         with:
           command: 'make ci'
           image: cliffano/studio:4.1.1
@@ -23,7 +23,7 @@ jobs:
           # TODO: replace /root with studio-user's home when available
           extra_path: '/root/.cargo/bin:/root/.local/bin:/root/go/bin:/opt/poetry-venv/bin:/opt/poetry/bin:/usr/local/go/bin:/usr/local/maven/bin:/usr/local/node/bin:/usr/local/openjdk-jdk/bin'
           env_file: '/tmp/.env'
-      - uses: peaceiris/actions-gh-pages@v4
+      - uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
         if: github.event_name != 'pull_request'
         with:
           github_token: $\{{ secrets.{{github_token_prefix}}_GITHUB_TOKEN }}
